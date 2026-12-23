@@ -1,2 +1,3 @@
-# NVIDIA-checker
-This just checks whether the stock price went up or down today, relative to yesterday
+# NVDA colour
+Create a new public GitHub repository, upload all files including the hidden .github directory (preserve paths), then Settings > Pages > Source > GitHub Actions. In Actions, select Update colour and Run workflow. Open the Pages URL after deployment.
+The page polls every minute; the workflow requests five-minute market candles including extended hours every five minutes. GitHub schedules can be delayed and Yahoo's unofficial endpoint can be delayed, blocked or changed. No guaranteed real-time feed. Outside trading hours the last available session is retained. Grey means unchanged, failed fetch or a deployment older than 45 minutes. Only direction and check time are published, never prices. Public hosting and data-provider terms should be checked before use.

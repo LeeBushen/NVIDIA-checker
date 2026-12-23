@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#777777"><title>NVDA</title><style>html,body{margin:0;width:100%;height:100%;background:#777}body{min-height:100dvh}</style></head><body aria-label="Waiting for market data"><script>
+const endpoint = './status.json';
+async function refresh(){try{const r=await fetch(endpoint+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();const s=await r.json();const age=Date.now()-Date.parse(s.checked_at);if(!Number.isFinite(age)||age>45*60000||age< -60000)throw Error();paint(s.direction);}catch{paint('unknown');}}
+function paint(s){const colors={up:'#169447',down:'#d32232',flat:'#777777',unknown:'#777777'};const c=colors[s]||colors.unknown;document.documentElement.style.background=c;document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c;document.body.setAttribute('aria-label',({up:'Up',down:'Down',flat:'Unchanged'})[s]||'Data unavailable');}
+refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script></body></html>
